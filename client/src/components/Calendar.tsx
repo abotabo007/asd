@@ -115,15 +115,16 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
         <div 
           key={day}
           onClick={() => handleDateClick(day)}
-          className={`h-20 relative border border-gray-200 rounded-md overflow-hidden bg-white hover:bg-gray-100 transition cursor-pointer ${isShaking ? 'animate-shake' : ''}`}
+          className={`relative border border-gray-200 rounded-md overflow-hidden bg-white hover:bg-gray-100 transition cursor-pointer ${isShaking ? 'animate-shake' : ''}`}
+          style={{ height: '100px' }}
         >
           <div className="absolute inset-0 flex flex-col">
-            <div className="text-right p-1 text-sm font-medium">{day}</div>
-            <div className="flex-grow bg-red-100 p-1">
-              <div className="text-xs font-medium text-red-700" title={appointment}>
-                <div className="flex items-start">
-                  <Clock className="h-3 w-3 mr-1 inline flex-shrink-0 mt-0.5" />
-                  <span className="line-clamp-2">{appointment}</span>
+            <div className="text-right py-1 px-2 text-base font-medium">{day}</div>
+            <div className="flex-grow bg-red-100 p-2">
+              <div className="text-sm font-medium text-red-700" title={appointment}>
+                <div className="flex items-start gap-1">
+                  <Clock className="h-4 w-4 flex-shrink-0 mt-0.5 text-red-700" />
+                  <span className="break-words">{appointment}</span>
                 </div>
               </div>
             </div>
@@ -185,7 +186,7 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
           <div className="text-center text-sm font-medium text-gray-500">Sab</div>
         </div>
         
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-2">
           {renderCalendarDays()}
         </div>
       </div>
