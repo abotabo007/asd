@@ -1,0 +1,40 @@
+import { AlertCircle, Clock, Globe, Banknote } from "lucide-react";
+
+export default function Sidebar() {
+  return (
+    <div className="bg-gray-50 p-6 md:w-64 border-r border-gray-200">
+      <div className="mb-6">
+        <div className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-[#52b788] bg-[#1b4332] flex items-center justify-center">
+          <span className="text-4xl text-white font-bold">P</span>
+        </div>
+        <h2 className="text-xl font-['Poppins'] font-semibold text-center mt-3 text-gray-800">Mr. Pine</h2>
+        <p className="text-center text-gray-500 text-sm">Celebrity Consultant</p>
+      </div>
+      
+      <div className="space-y-4 mb-6">
+        <div className="flex items-center space-x-2 text-gray-700">
+          <Clock className="h-5 w-5 text-[#1b4332]" />
+          <span>60 min session</span>
+        </div>
+        
+        <div className="flex items-center space-x-2 text-gray-700">
+          <Globe className="h-5 w-5 text-[#1b4332]" />
+          <span>Global availability</span>
+        </div>
+        
+        <div className="flex items-center space-x-2 text-gray-700">
+          <Banknote className="h-5 w-5 text-[#1b4332]" />
+          <span>$999 / session</span>
+        </div>
+      </div>
+      
+      <div className="bg-orange-100 rounded-lg p-4 text-orange-800 text-sm">
+        <div className="flex items-center gap-2 font-medium">
+          <AlertCircle className="h-5 w-5" />
+          Extremely Limited Availability!
+        </div>
+        <p className="mt-1">Mr. Pine is in high demand with celebrities worldwide.</p>
+      </div>
+    </div>
+  );
+}
