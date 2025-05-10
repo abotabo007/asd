@@ -1,19 +1,19 @@
 const celebrityAppointments = [
-  "Breakfast with Jeff Bezos",
-  "Workout with Dwayne 'The Rock' Johnson",
-  "Boat trip with Bill Gates", 
-  "Coffee with Elon Musk",
-  "Secret meeting with Obama",
-  "Meditation with the Dalai Lama",
-  "Tennis match with Serena Williams",
-  "Guitar lesson with Ed Sheeran",
-  "Cooking class with Gordon Ramsay",
-  "Movie screening with Steven Spielberg",
-  "Space planning with NASA",
-  "Fashion consultation with Anna Wintour",
-  "Book club with Oprah Winfrey",
-  "Coding session with Mark Zuckerberg",
-  "Chess game with Magnus Carlsen"
+  "Colazione con Jeff Bezos",
+  "Allenamento con Dwayne 'The Rock' Johnson",
+  "Gita in barca con Bill Gates", 
+  "Caffè con Elon Musk",
+  "Incontro segreto con Obama",
+  "Meditazione con il Dalai Lama",
+  "Partita di tennis con Serena Williams",
+  "Lezione di chitarra con Ed Sheeran",
+  "Lezione di cucina con Gordon Ramsay",
+  "Proiezione film con Steven Spielberg",
+  "Pianificazione spaziale con NASA",
+  "Consulenza di moda con Anna Wintour",
+  "Club del libro con Oprah Winfrey",
+  "Sessione di coding con Mark Zuckerberg",
+  "Partita a scacchi con Magnus Carlsen"
 ];
 
 export function getCelebrityAppointment(): string {

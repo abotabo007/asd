@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Clock, AlertCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, AlertCircle, AlertTriangle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { getCelebrityAppointment } from "@/lib/celebrity-appointments";
@@ -15,6 +15,7 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isErrorPopupOpen, setIsErrorPopupOpen] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
@@ -32,8 +33,8 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
   }, []);
 
   const monthNames = [
-    "January", "February", "March", "April", "May", "June", 
-    "July", "August", "September", "October", "November", "December"
+    "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", 
+    "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
   ];
 
   const getDaysInMonth = (month: number, year: number) => {
@@ -73,7 +74,10 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
     // Play audio
     if (audioRef.current) {
       audioRef.current.currentTime = 0;
-      audioRef.current.play();
+      audioRef.current.play().catch(error => {
+        console.error("Audio playback error:", error);
+        setIsErrorPopupOpen(true);
+      });
     }
     
     // Show shake animation
@@ -83,7 +87,12 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
     }, 500);
     
     // Show popup
-    setIsPopupOpen(true);
+    const random = Math.random();
+    if (random < 0.3) {
+      setIsErrorPopupOpen(true);
+    } else {
+      setIsPopupOpen(true);
+    }
   };
 
   const renderCalendarDays = () => {
@@ -128,7 +137,7 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
 
   return (
     <div className="p-6 flex-grow">
-      <style jsx>{`
+      <style>{`
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
           10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
@@ -140,7 +149,7 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
       `}</style>
       
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-['Poppins'] font-semibold text-gray-800">Select a Date & Time</h2>
+        <h2 className="text-2xl font-['Poppins'] font-semibold text-gray-800">Seleziona Data e Ora</h2>
         <div className="flex space-x-2">
           <Button 
             variant="ghost" 
@@ -167,13 +176,13 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
       
       <div className="mb-8">
         <div className="grid grid-cols-7 gap-1 mb-2">
-          <div className="text-center text-sm font-medium text-gray-500">Sun</div>
-          <div className="text-center text-sm font-medium text-gray-500">Mon</div>
-          <div className="text-center text-sm font-medium text-gray-500">Tue</div>
-          <div className="text-center text-sm font-medium text-gray-500">Wed</div>
-          <div className="text-center text-sm font-medium text-gray-500">Thu</div>
-          <div className="text-center text-sm font-medium text-gray-500">Fri</div>
-          <div className="text-center text-sm font-medium text-gray-500">Sat</div>
+          <div className="text-center text-sm font-medium text-gray-500">Dom</div>
+          <div className="text-center text-sm font-medium text-gray-500">Lun</div>
+          <div className="text-center text-sm font-medium text-gray-500">Mar</div>
+          <div className="text-center text-sm font-medium text-gray-500">Mer</div>
+          <div className="text-center text-sm font-medium text-gray-500">Gio</div>
+          <div className="text-center text-sm font-medium text-gray-500">Ven</div>
+          <div className="text-center text-sm font-medium text-gray-500">Sab</div>
         </div>
         
         <div className="grid grid-cols-7 gap-1">
@@ -182,20 +191,28 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
       </div>
       
       <div className="mt-6">
-        <h3 className="text-lg font-medium text-gray-800 mb-4">Available Time Slots</h3>
+        <h3 className="text-lg font-medium text-gray-800 mb-4">Fasce Orarie Disponibili</h3>
         <div 
           className="text-center py-12 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer"
           onClick={() => {
             if (audioRef.current) {
               audioRef.current.currentTime = 0;
-              audioRef.current.play();
+              audioRef.current.play().catch(error => {
+                console.error("Audio playback error:", error);
+                setIsErrorPopupOpen(true);
+              });
             }
-            setIsPopupOpen(true);
+            const random = Math.random();
+            if (random < 0.3) {
+              setIsErrorPopupOpen(true);
+            } else {
+              setIsPopupOpen(true);
+            }
           }}
         >
           <AlertCircle className="h-12 w-12 mx-auto text-gray-400" />
-          <p className="mt-4 text-gray-600">No available time slots for the selected date</p>
-          <p className="text-sm text-gray-500 mt-2">Please try another date (though they're all booked...)</p>
+          <p className="mt-4 text-gray-600">Nessuna fascia oraria disponibile per la data selezionata</p>
+          <p className="text-sm text-gray-500 mt-2">Prova un'altra data (anche se sono tutte prenotate...)</p>
         </div>
       </div>
       
@@ -204,16 +221,41 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
           <DialogHeader>
             <DialogTitle className="text-2xl text-[#1b4332] font-bold text-center">Ma come ti permetti!</DialogTitle>
             <DialogDescription className="text-gray-700 text-center text-lg">
-              How dare you ask for his availability?
+              Come osi chiedere la sua disponibilità?
             </DialogDescription>
           </DialogHeader>
           <div className="text-center">
-            <p className="text-gray-600 text-sm italic mb-4">Mr. Pine is far too important to meet with you.</p>
+            <p className="text-gray-600 text-sm italic mb-4">Il Sig. Pine è troppo importante per incontrare te.</p>
             <Button 
               className="bg-[#52b788] text-white px-4 py-2 rounded hover:bg-[#1b4332] transition"
               onClick={() => setIsPopupOpen(false)}
             >
-              I understand
+              Ho capito
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isErrorPopupOpen} onOpenChange={setIsErrorPopupOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl text-red-600 font-bold text-center">Errore di Sistema!</DialogTitle>
+            <DialogDescription className="text-gray-700 text-center text-lg">
+              Il sistema non può elaborare questa richiesta
+            </DialogDescription>
+          </DialogHeader>
+          <div className="text-center">
+            <div className="flex justify-center mb-4">
+              <AlertTriangle className="h-16 w-16 text-red-500" />
+            </div>
+            <p className="text-gray-600 text-sm italic mb-4">
+              Messaggio di errore: Il Sig. Pine ha rifiutato automaticamente la tua richiesta.
+            </p>
+            <Button 
+              className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition"
+              onClick={() => setIsErrorPopupOpen(false)}
+            >
+              Chiudi
             </Button>
           </div>
         </DialogContent>

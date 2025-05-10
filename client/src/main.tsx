@@ -4,12 +4,12 @@ import "./index.css";
 
 // Add title and description for SEO
 const titleElement = document.createElement("title");
-titleElement.textContent = "Appointments with Pine";
+titleElement.textContent = "Appuntamenti con Pine";
 document.head.appendChild(titleElement);
 
 const descriptionElement = document.createElement("meta");
 descriptionElement.setAttribute("name", "description");
-descriptionElement.setAttribute("content", "Schedule exclusive appointments with the most sought-after personality.");
+descriptionElement.setAttribute("content", "Prenota appuntamenti esclusivi con la personalità più ricercata.");
 document.head.appendChild(descriptionElement);
 
 // Add font imports

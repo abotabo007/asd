@@ -6,19 +6,19 @@ export default function Header() {
       <div className="container mx-auto max-w-6xl">
         <div className="flex justify-between items-center">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-['Poppins'] font-bold text-white">
-            Appointments with Pine
+            Appuntamenti con Pine
           </h1>
           <div className="hidden md:flex space-x-2">
             <Button variant="outline" className="bg-white text-[#1b4332] hover:bg-gray-100 transition" disabled>
-              Login
+              Accedi
             </Button>
             <Button variant="default" className="bg-[#f97316] text-white hover:bg-orange-600 transition" disabled>
-              Sign Up
+              Registrati
             </Button>
           </div>
         </div>
         <p className="text-white/80 mt-2 max-w-2xl">
-          Schedule exclusive appointments with the most sought-after personality.
+          Prenota appuntamenti esclusivi con la personalità più ricercata.
         </p>
       </div>
     </header>
