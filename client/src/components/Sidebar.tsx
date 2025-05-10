@@ -1,14 +1,12 @@
 import { AlertCircle, Clock, Globe, Banknote } from "lucide-react";
-import profileImage from "@/assets/img/profile.png";
+import profileImage from "@/assets/img/profile2.png";
 
 export default function Sidebar() {
   return (
     <div className="bg-gray-50 p-6 md:w-64 border-r border-gray-200">
       <div className="mb-6">
-        <div className="w-32 h-32 rounded-full mx-auto overflow-hidden border-4 border-[#52b788] p-1 bg-white">
-          <div className="rounded-full overflow-hidden w-full h-full">
-            <img src={profileImage} alt="Sig. Pine" className="w-full h-full object-contain" />
-          </div>
+        <div className="w-32 h-32 rounded-full mx-auto overflow-hidden border-4 border-[#52b788] bg-white">
+          <img src={profileImage} alt="Sig. Pine" className="w-full h-full object-cover" />
         </div>
         <h2 className="text-xl font-['Poppins'] font-semibold text-center mt-3 text-gray-800">Sig. Pine</h2>
         <p className="text-center text-gray-500 text-sm">Consulente per Celebrità</p>
