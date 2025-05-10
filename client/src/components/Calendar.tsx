@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Clock, AlertCircle, AlertTriangle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { getCelebrityAppointment } from "@/lib/celebrity-appointments";
+import { getCelebrityAppointment, getRandomTimeSlot } from "@/lib/celebrity-appointments";
 import { italianAudioBase64 } from "@/assets/italian-audio";
 
 type CalendarProps = {
@@ -104,27 +104,38 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
     // Empty cells for days before the first day of the month
     for (let i = 0; i < firstDay; i++) {
       days.push(
-        <div key={`empty-${i}`} className="h-14 bg-gray-50 rounded-md"></div>
+        <div key={`empty-${i}`} className="bg-gray-50 rounded-md" style={{ height: '120px' }}></div>
       );
     }
     
     // Actual days of the month
     for (let day = 1; day <= daysInMonth; day++) {
-      const appointment = getCelebrityAppointment();
+      // Get two appointments for each day
+      const appointment1 = getCelebrityAppointment();
+      const appointment2 = getCelebrityAppointment();
+      const timeSlot1 = getRandomTimeSlot();
+      const timeSlot2 = getRandomTimeSlot();
+      
       days.push(
         <div 
           key={day}
           onClick={() => handleDateClick(day)}
           className={`relative border border-gray-200 rounded-md overflow-hidden bg-white hover:bg-gray-100 transition cursor-pointer ${isShaking ? 'animate-shake' : ''}`}
-          style={{ height: '100px' }}
+          style={{ height: '120px' }}
         >
           <div className="absolute inset-0 flex flex-col">
-            <div className="text-right py-1 px-2 text-base font-medium">{day}</div>
-            <div className="flex-grow bg-red-100 p-2">
-              <div className="text-sm font-medium text-red-700" title={appointment}>
-                <div className="flex items-start gap-1">
-                  <Clock className="h-4 w-4 flex-shrink-0 mt-0.5 text-red-700" />
-                  <span className="break-words">{appointment}</span>
+            <div className="text-right py-1 px-2 text-base font-medium bg-gray-50 border-b">{day}</div>
+            <div className="flex-grow overflow-y-auto">
+              <div className="border-b border-red-200 bg-red-50 px-2 py-1">
+                <div className="text-xs font-bold text-red-800">{timeSlot1}</div>
+                <div className="text-xs text-red-600 line-clamp-1" title={appointment1}>
+                  {appointment1}
+                </div>
+              </div>
+              <div className="bg-red-50 px-2 py-1">
+                <div className="text-xs font-bold text-red-800">{timeSlot2}</div>
+                <div className="text-xs text-red-600 line-clamp-1" title={appointment2}>
+                  {appointment2}
                 </div>
               </div>
             </div>

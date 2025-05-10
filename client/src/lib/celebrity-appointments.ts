@@ -1,3 +1,12 @@
+const timeSlots = [
+  "08:00 - 09:30",
+  "10:00 - 11:30",
+  "12:00 - 13:30",
+  "14:00 - 15:30",
+  "16:00 - 17:30",
+  "18:00 - 19:30"
+];
+
 const celebrityAppointments = [
   "Colazione con Jeff Bezos",
   "Allenamento con Dwayne 'The Rock' Johnson",
@@ -15,6 +24,11 @@ const celebrityAppointments = [
   "Sessione di coding con Mark Zuckerberg",
   "Partita a scacchi con Magnus Carlsen"
 ];
+
+export function getRandomTimeSlot(): string {
+  const randomIndex = Math.floor(Math.random() * timeSlots.length);
+  return timeSlots[randomIndex];
+}
 
 export function getCelebrityAppointment(): string {
   const randomIndex = Math.floor(Math.random() * celebrityAppointments.length);
