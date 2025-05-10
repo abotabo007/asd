@@ -115,15 +115,15 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
         <div 
           key={day}
           onClick={() => handleDateClick(day)}
-          className={`h-14 relative border border-gray-200 rounded-md overflow-hidden bg-white hover:bg-gray-100 transition cursor-pointer ${isShaking ? 'animate-shake' : ''}`}
+          className={`h-20 relative border border-gray-200 rounded-md overflow-hidden bg-white hover:bg-gray-100 transition cursor-pointer ${isShaking ? 'animate-shake' : ''}`}
         >
           <div className="absolute inset-0 flex flex-col">
             <div className="text-right p-1 text-sm font-medium">{day}</div>
             <div className="flex-grow bg-red-100 p-1">
-              <div className="text-xs font-medium text-red-700 truncate" title={appointment}>
-                <div className="flex items-center">
-                  <Clock className="h-3 w-3 mr-1 inline" />
-                  {appointment}
+              <div className="text-xs font-medium text-red-700" title={appointment}>
+                <div className="flex items-start">
+                  <Clock className="h-3 w-3 mr-1 inline flex-shrink-0 mt-0.5" />
+                  <span className="line-clamp-2">{appointment}</span>
                 </div>
               </div>
             </div>
