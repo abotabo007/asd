@@ -16,6 +16,11 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isErrorPopupOpen, setIsErrorPopupOpen] = useState(false);
+  const [isDayViewOpen, setIsDayViewOpen] = useState(false);
+  const [selectedDayDetails, setSelectedDayDetails] = useState<{
+    day: number;
+    appointments: Array<{ time: string; title: string }>;
+  } | null>(null);
   const [isShaking, setIsShaking] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
@@ -71,6 +76,35 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
     const date = new Date(currentYear, currentMonth, day);
     onSelectDate(date);
     
+    // Create detailed appointments for the day view
+    const appointmentCount = 3 + Math.floor(Math.random() * 3); // 3-5 appointments
+    const appointments = [];
+    
+    for (let i = 0; i < appointmentCount; i++) {
+      appointments.push({
+        time: getRandomTimeSlot(),
+        title: getCelebrityAppointment()
+      });
+    }
+    
+    // Sort appointments by time
+    appointments.sort((a, b) => {
+      const timeA = parseInt(a.time.split(':')[0]);
+      const timeB = parseInt(b.time.split(':')[0]);
+      return timeA - timeB;
+    });
+    
+    // Set the selected day details
+    setSelectedDayDetails({
+      day,
+      appointments
+    });
+    
+    // Open day view
+    setIsDayViewOpen(true);
+  };
+  
+  const handleBookAppointment = () => {
     // Play audio
     if (audioRef.current) {
       audioRef.current.currentTime = 0;
@@ -93,6 +127,9 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
     } else {
       setIsPopupOpen(true);
     }
+    
+    // Close day view
+    setIsDayViewOpen(false);
   };
 
   const renderCalendarDays = () => {
@@ -266,6 +303,55 @@ export default function Calendar({ selectedDate, onSelectDate }: CalendarProps) 
             <Button 
               className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition"
               onClick={() => setIsErrorPopupOpen(false)}
+            >
+              Chiudi
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      
+      <Dialog open={isDayViewOpen} onOpenChange={setIsDayViewOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl text-[#1b4332] font-bold text-center">
+              {selectedDayDetails && `${selectedDayDetails.day} ${monthNames[currentMonth]} ${currentYear}`}
+            </DialogTitle>
+            <DialogDescription className="text-gray-700 text-center text-lg">
+              Dettaglio degli appuntamenti
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4">
+            {selectedDayDetails && (
+              <div className="space-y-3">
+                {selectedDayDetails.appointments.map((appointment, index) => (
+                  <div 
+                    key={index} 
+                    className="bg-red-50 border border-red-200 rounded-lg p-3"
+                  >
+                    <div className="font-bold text-red-800 text-sm">{appointment.time}</div>
+                    <div className="text-red-700 mt-1">{appointment.title}</div>
+                  </div>
+                ))}
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <div className="font-bold text-green-800 text-sm">16:30 - 18:00</div>
+                  <div className="text-green-700 flex items-center mt-1">
+                    <div className="flex-1">Fascia oraria disponibile</div>
+                    <Button 
+                      size="sm"
+                      className="bg-green-600 text-white hover:bg-green-700 transition"
+                      onClick={handleBookAppointment}
+                    >
+                      Prenota
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="flex justify-center mt-4">
+            <Button 
+              className="bg-[#1b4332] text-white px-4 py-2 rounded hover:bg-[#52b788] transition"
+              onClick={() => setIsDayViewOpen(false)}
             >
               Chiudi
             </Button>
